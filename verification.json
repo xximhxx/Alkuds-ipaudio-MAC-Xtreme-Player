@@ -1,0 +1,20 @@
+{
+  "version": "r266",
+  "issue": "Live GitHub status/package are R266 but installer selects R256",
+  "remote_installer_package": "Alkuds_ipaudio-r256.ipk",
+  "fixed_installer_package": "Alkuds_ipaudio-r266.ipk",
+  "github_package_matches_local": true,
+  "working_ipk_rebuilt": false,
+  "files": {
+    "Alkuds_ipaudio-r266.ipk": "4b52fe85520070a925b95ac59352b4865ad795c7b4c63e3639495af9c3b9030e",
+    "installer.sh": "fd632674d70cde78db0a68aae42f0d953221b3f663f64805aa4b8464e41a6cb9",
+    "alkuds-status.json": "7c51618f70577c028381e0b474bb8d53c191012232acc1d77d761190c09ca2a2"
+  },
+  "zip_contains_only_three_root_files": true,
+  "zip_integrity": "passed",
+  "actual_installer_checksum_block": "accepted local and live GitHub R266; rejected wrong checksum",
+  "installed_payload_md5sums": "passed",
+  "embedded_python_syntax": "passed",
+  "native_audio_and_timeshift_code_changed": false,
+  "uploaded_to_github": false
+}

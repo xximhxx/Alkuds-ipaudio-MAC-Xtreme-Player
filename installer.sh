@@ -113,7 +113,7 @@ echo "Restart the GUI from the receiver menu. This is the DreamOS Python 2.7 bui
 esac
 # Always install the package linked here. No version comparison or GitHub API check.
 BASE="https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main"
-PACKAGE_NAME="Alkuds_ipaudio-r256.ipk"
+PACKAGE_NAME="Alkuds_ipaudio-r266.ipk"
 PACKAGE_URL="$BASE/$PACKAGE_NAME"
 LOCK="/tmp/alkuds-update.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -150,7 +150,7 @@ import sys, hashlib
 with open(sys.argv[1],'rb') as f:
     if f.read(8)!=b'!<arch>\n': raise ValueError('Downloaded file is not an IPK')
     f.seek(0)
-    if hashlib.sha256(f.read()).hexdigest() != 'b8c1fb9de37407c6b3ba7e871686ff5f3832f54cc0e729a61a462008043e5803':
+    if hashlib.sha256(f.read()).hexdigest() != '4b52fe85520070a925b95ac59352b4865ad795c7b4c63e3639495af9c3b9030e':
         raise ValueError('The downloaded package is outdated or mismatched. Upload the matching release files together.')
 PY
 [ "$?" -eq 0 ] || fail "Invalid downloaded package"
@@ -200,10 +200,13 @@ if b'backup_one' in content or b'backup_all' in content:
     raise ValueError('Old menu entries are still installed')
 PY
 [ "$?" -eq 0 ] || fail "Installed menu verification failed"
-DEPS=/usr/lib/enigma2/python/Plugins/Extensions/Alkuds/dependencies.sh
-if [ -r "$DEPS" ]; then
-    echo "Checking audio/video tools using this image's configured feeds..."
-    sh "$DEPS" installer || echo "Dependency setup needs attention. See /tmp/ipaudio-dependencies.log"
+echo "Installing/checking the image-matched IPAudioPro native engine..."
+"$PYTHON" /usr/lib/enigma2/python/Plugins/Extensions/Alkuds/ipaudioinstall.py || fail "IPAudioPro setup failed; no mismatched native package was forced"
+echo "Alkuds R266 setup completed. Restarting Enigma2..."
+if command -v systemctl >/dev/null 2>&1 && systemctl restart enigma2; then
+    :
+else
+    init 4
+    sleep 2
+    init 3
 fi
-echo "Alkuds update completed. Review /tmp/ipaudio-dependencies.log for unavailable tools."
-echo "Restart the Enigma2 interface after setup completes."
