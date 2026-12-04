@@ -113,7 +113,7 @@ echo "Restart the GUI from the receiver menu. This is the DreamOS Python 2.7 bui
 esac
 # Always install the package linked here. No version comparison or GitHub API check.
 BASE="https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main"
-PACKAGE_NAME="Alkuds_ipaudio-r266.ipk"
+PACKAGE_NAME="Alkuds_ipaudio-r268.ipk"
 PACKAGE_URL="$BASE/$PACKAGE_NAME"
 LOCK="/tmp/alkuds-update.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -150,7 +150,7 @@ import sys, hashlib
 with open(sys.argv[1],'rb') as f:
     if f.read(8)!=b'!<arch>\n': raise ValueError('Downloaded file is not an IPK')
     f.seek(0)
-    if hashlib.sha256(f.read()).hexdigest() != '4b52fe85520070a925b95ac59352b4865ad795c7b4c63e3639495af9c3b9030e':
+    if hashlib.sha256(f.read()).hexdigest() != '2f11001782a9160e75d4ab131c5aebfb2cc514b942812cee7031fbd2dd5c41a1':
         raise ValueError('The downloaded package is outdated or mismatched. Upload the matching release files together.')
 PY
 [ "$?" -eq 0 ] || fail "Invalid downloaded package"
@@ -200,9 +200,9 @@ if b'backup_one' in content or b'backup_all' in content:
     raise ValueError('Old menu entries are still installed')
 PY
 [ "$?" -eq 0 ] || fail "Installed menu verification failed"
-echo "Installing/checking the image-matched IPAudioPro native engine..."
+echo "Checking the audio output and dependencies for this receiver..."
 "$PYTHON" /usr/lib/enigma2/python/Plugins/Extensions/Alkuds/ipaudioinstall.py || fail "IPAudioPro setup failed; no mismatched native package was forced"
-echo "Alkuds R266 setup completed. Restarting Enigma2..."
+echo "Alkuds R268 setup completed. Restarting Enigma2..."
 if command -v systemctl >/dev/null 2>&1 && systemctl restart enigma2; then
     :
 else
