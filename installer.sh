@@ -60,7 +60,7 @@ case "$E2_MAJOR" in
         (
 set -eu
 BASE=https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main
-NAME=Alkuds_ipaudio-r244-DreamOS-PY27.deb
+NAME=Alkuds_ipaudio-r269-DreamOS-PY27.deb
 [ "$#" -le 1 ] || { echo "Usage: sh installer-dreamos.sh [local.deb]";exit 1; }
 FILE=""
 TEMP_FILE=""
@@ -87,7 +87,7 @@ fi
 "$PY" - "$FILE" <<'PY'
 import sys,hashlib
 with open(sys.argv[1],'rb') as handle:data=handle.read()
-if not data.startswith('!<arch>\n') or hashlib.sha256(data).hexdigest()!='56aa60c9944ad53d32d927a52ac38583c59ab021a3b7164bd91c81aee34b9cc6':
+if not data.startswith('!<arch>\n') or hashlib.sha256(data).hexdigest()!='fdc971b88d90d5804a53e56cf01d288f638dc5c65214714f8b9a2f1aba500e3f':
     raise SystemExit('The DreamOS package is outdated or mismatched. Upload the matching release files together.')
 PY
 # Only use the receiver's configured feeds. Never install another Python runtime.
@@ -98,7 +98,24 @@ fi
 dpkg --force-confold -i "$FILE"
 DEPS=/usr/lib/enigma2/python/Plugins/Extensions/Alkuds/dependencies.sh
 if [ -f "$DEPS" ]; then ALKUDS_PYTHON="$PY" sh "$DEPS" --auto || true;fi
-echo "Restart the GUI from the receiver menu. This is the DreamOS Python 2.7 build."
+installed=$(dpkg-query -W -f='${Status}|${Version}' enigma2-plugin-extensions-alkuds 2>/dev/null || true)
+[ "$installed" = "install ok installed|269.0+dreamos1" ] || { echo "DreamOS package configuration failed or version mismatch: $installed"; exit 1; }
+actual_version=$(tr -d '\r\n' < /usr/lib/enigma2/python/Plugins/Extensions/Alkuds/version.txt)
+[ "$actual_version" = "r269-dreamos-py27" ] || { echo "DreamOS version file mismatch: $actual_version"; exit 1; }
+echo "Alkuds R269 DreamOS Python 2.7 installed successfully."
+echo "Restarting Enigma2..."
+sync
+if command -v systemctl >/dev/null 2>&1 && systemctl restart enigma2; then
+    :
+elif ! command -v systemctl >/dev/null 2>&1; then
+    init 4
+    sleep 2
+    init 3
+else
+    echo "Please restart Enigma2 from the receiver menu."
+    exit 1
+fi
+
 
         )
         exit $?
@@ -113,7 +130,7 @@ echo "Restart the GUI from the receiver menu. This is the DreamOS Python 2.7 bui
 esac
 # Always install the package linked here. No version comparison or GitHub API check.
 BASE="https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main"
-PACKAGE_NAME="Alkuds_ipaudio-r268.ipk"
+PACKAGE_NAME="Alkuds_ipaudio-r269.ipk"
 PACKAGE_URL="$BASE/$PACKAGE_NAME"
 LOCK="/tmp/alkuds-update.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -150,7 +167,7 @@ import sys, hashlib
 with open(sys.argv[1],'rb') as f:
     if f.read(8)!=b'!<arch>\n': raise ValueError('Downloaded file is not an IPK')
     f.seek(0)
-    if hashlib.sha256(f.read()).hexdigest() != '2f11001782a9160e75d4ab131c5aebfb2cc514b942812cee7031fbd2dd5c41a1':
+    if hashlib.sha256(f.read()).hexdigest() != '3f67cf3d650408240ecc582a31c7ff069595a49202d3d5d86df0590a533cab75':
         raise ValueError('The downloaded package is outdated or mismatched. Upload the matching release files together.')
 PY
 [ "$?" -eq 0 ] || fail "Invalid downloaded package"
@@ -202,7 +219,7 @@ PY
 [ "$?" -eq 0 ] || fail "Installed menu verification failed"
 echo "Checking the audio output and dependencies for this receiver..."
 "$PYTHON" /usr/lib/enigma2/python/Plugins/Extensions/Alkuds/ipaudioinstall.py || fail "IPAudioPro setup failed; no mismatched native package was forced"
-echo "Alkuds R268 setup completed. Restarting Enigma2..."
+echo "Alkuds R269 setup completed. Restarting Enigma2..."
 if command -v systemctl >/dev/null 2>&1 && systemctl restart enigma2; then
     :
 else
