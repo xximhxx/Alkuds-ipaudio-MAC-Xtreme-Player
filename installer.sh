@@ -130,7 +130,7 @@ fi
 esac
 # Always install the package linked here. No version comparison or GitHub API check.
 BASE="https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main"
-PACKAGE_NAME="Alkuds_ipaudio-r269.ipk"
+PACKAGE_NAME="Alkuds_ipaudio-r273.ipk"
 PACKAGE_URL="$BASE/$PACKAGE_NAME"
 LOCK="/tmp/alkuds-update.lock"
 if ! mkdir "$LOCK" 2>/dev/null; then
@@ -167,7 +167,7 @@ import sys, hashlib
 with open(sys.argv[1],'rb') as f:
     if f.read(8)!=b'!<arch>\n': raise ValueError('Downloaded file is not an IPK')
     f.seek(0)
-    if hashlib.sha256(f.read()).hexdigest() != '3f67cf3d650408240ecc582a31c7ff069595a49202d3d5d86df0590a533cab75':
+    if hashlib.sha256(f.read()).hexdigest() != '94e41dd2eba21069c8ef880aa17aebd3d3a41161091b449e474ebdd9b219a48e':
         raise ValueError('The downloaded package is outdated or mismatched. Upload the matching release files together.')
 PY
 [ "$?" -eq 0 ] || fail "Invalid downloaded package"
@@ -219,7 +219,7 @@ PY
 [ "$?" -eq 0 ] || fail "Installed menu verification failed"
 echo "Checking the audio output and dependencies for this receiver..."
 "$PYTHON" /usr/lib/enigma2/python/Plugins/Extensions/Alkuds/ipaudioinstall.py || fail "IPAudioPro setup failed; no mismatched native package was forced"
-echo "Alkuds R269 setup completed. Restarting Enigma2..."
+echo "Alkuds R273 setup completed. Restarting Enigma2..."
 if command -v systemctl >/dev/null 2>&1 && systemctl restart enigma2; then
     :
 else
