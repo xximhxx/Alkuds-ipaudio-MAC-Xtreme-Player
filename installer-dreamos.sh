@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 BASE=https://raw.githubusercontent.com/xximhxx/Alkuds-ipaudio-MAC-Xtreme-Player/main
-NAME=Alkuds_ipaudio-r269-DreamOS-PY27.deb
+NAME=Alkuds_ipaudio-r278-DreamOS-PY27.deb
 [ "$#" -le 1 ] || { echo "Usage: sh installer-dreamos.sh [local.deb]";exit 1; }
 FILE=""
 TEMP_FILE=""
@@ -50,7 +50,7 @@ fi
 "$PY" - "$FILE" <<'PY'
 import sys,hashlib
 with open(sys.argv[1],'rb') as handle:data=handle.read()
-if not data.startswith('!<arch>\n') or hashlib.sha256(data).hexdigest()!='fdc971b88d90d5804a53e56cf01d288f638dc5c65214714f8b9a2f1aba500e3f':
+if not data.startswith('!<arch>\n') or hashlib.sha256(data).hexdigest()!='ca17bf06c5579b93feaa27297f62ba7a6ffebf8dc3d045e8dc755a3d5e6a6ff1':
     raise SystemExit('The DreamOS package is outdated or mismatched. Upload the matching release files together.')
 PY
 # Only use the receiver's configured feeds. Never install another Python runtime.
@@ -62,10 +62,10 @@ dpkg --force-confold -i "$FILE"
 DEPS=/usr/lib/enigma2/python/Plugins/Extensions/Alkuds/dependencies.sh
 if [ -f "$DEPS" ]; then ALKUDS_PYTHON="$PY" sh "$DEPS" --auto || true;fi
 installed=$(dpkg-query -W -f='${Status}|${Version}' enigma2-plugin-extensions-alkuds 2>/dev/null || true)
-[ "$installed" = "install ok installed|269.0+dreamos1" ] || { echo "DreamOS package configuration failed or version mismatch: $installed"; exit 1; }
+[ "$installed" = "install ok installed|278.0+dreamos1" ] || { echo "DreamOS package configuration failed or version mismatch: $installed"; exit 1; }
 actual_version=$(tr -d '\r\n' < /usr/lib/enigma2/python/Plugins/Extensions/Alkuds/version.txt)
-[ "$actual_version" = "r269-dreamos-py27" ] || { echo "DreamOS version file mismatch: $actual_version"; exit 1; }
-echo "Alkuds R269 DreamOS Python 2.7 installed successfully."
+[ "$actual_version" = "r278-dreamos-py27" ] || { echo "DreamOS version file mismatch: $actual_version"; exit 1; }
+echo "Alkuds R278 DreamOS Python 2.7 installed successfully."
 
 internal_update=0
 ancestor=$PPID
